@@ -1,0 +1,128 @@
+/* sidebar */
+.sidebar-mobile {
+  z-index: 50;
+  transform: translateX(-100%);
+}
+
+@media (min-width: 1024px) {
+  .sidebar-mobile {
+    transform: translateX(0);
+  }
+}
+
+.sidebar-mobile.sidebar-open {
+  transform: translateX(0) !important;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* date input */
+.date-input-wrapper {
+  position: relative;
+  display: inline-block;
+  min-width: 150px;
+  padding: 8px 12px 8px 36px;
+  background-color: #1e293b80;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.date-input-wrapper:hover {
+  background-color: #1e293bb3;
+  border-color: #475569;
+}
+
+.date-input-wrapper:has(.custom-date-input:focus) {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #3b82f61a;
+}
+
+.date-input-wrapper::before {
+  content: "\f133";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 400;
+  font-size: 12px;
+  color: #94a3b8;
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.date-input-wrapper::after {
+  content: attr(data-date);
+  color: #fff;
+  white-space: nowrap;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+}
+
+.custom-date-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.custom-date-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .date-input-wrapper {
+    min-width: 180px;
+    padding: 8px 16px 8px 44px;
+  }
+  .date-input-wrapper::before {
+    font-size: 14px;
+    left: 16px;
+  }
+  .date-input-wrapper::after {
+    font-size: 14px;
+  }
+}
+
+/* scrollbar */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #1e293b;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* planets */
+.planet-card:hover,
+.planet-card.active {
+  border-color: var(--planet-color);
+}
